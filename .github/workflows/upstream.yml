@@ -20,8 +20,17 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: seb5594/hass-workflows
+          ref: main
+          token: ${{ secrets.ORCHESTRATION_PAT }}
+          path: .engine
+          persist-credentials: false
       - name: Update to the latest stable Gitea MCP release
         id: upstream
+        env:
+          PYTHONPATH: .engine/.scripts
         run: python3 .github/scripts/upstream.py
       - name: Publish the update through CI
         if: steps.upstream.outputs.version != ''
