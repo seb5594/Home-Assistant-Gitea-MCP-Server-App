@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/seb5594/home-assistant-base:3.24-2026.11.1
+ARG BUILD_FROM=ghcr.io/seb5594/home-assistant-base:3.25
 
 # The official image is distroless: it holds nothing but the static Go binary. That binary is
 # copied into the Home Assistant base image, which brings bashio and s6-overlay.
