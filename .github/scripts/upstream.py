@@ -2,12 +2,15 @@ import json
 import os
 import re
 import subprocess
+import sys
 from pathlib import Path
 from urllib.request import urlopen
 
 APP = Path("gitea_mcp_server")
 UPSTREAM = "https://gitea.com/api/v1/repos/gitea/gitea-mcp/releases/latest"
 VERSION = r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
+sys.path.insert(0, str(Path(".engine/.scripts")))
+import upstream_notes  # noqa: E402
 
 
 def version_key(version):
@@ -50,8 +53,19 @@ def update():
         docker_text = docker_text.replace(f"ARG {argument}={current}\n", f"ARG {argument}={latest}\n", 1)
     dockerfile.write_text(docker_text, encoding="utf-8")
     heading = "# Changelog\n"
+    original_notes = upstream_notes.changelog_section(
+        {
+            "provider": "gitea",
+            "baseUrl": "https://gitea.com",
+            "repository": "gitea/gitea-mcp",
+            "tagPattern": "v{version}",
+        },
+        release,
+        latest,
+    )
     changelog.write_text(
-        f"{heading}\n## {latest}\n\n* Update Gitea MCP to {latest}.\n{changelog_text[len(heading):]}",
+        f"{heading}\n## {latest}\n\n* Update Gitea MCP to {latest}.\n\n"
+        f"{original_notes}\n{changelog_text[len(heading):]}",
         encoding="utf-8",
     )
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
