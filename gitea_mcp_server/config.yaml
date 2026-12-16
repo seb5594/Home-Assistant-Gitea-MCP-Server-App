@@ -1,6 +1,6 @@
 name: Gitea MCP-Server
 description: Connects MCP clients to your Gitea repositories, issues and pull requests.
-version: "1.13.0"
+version: "1.14.0"
 slug: gitea_mcp_server
 stage: stable
 init: false

@@ -1,5 +1,37 @@
 # Changelog
 
+## 1.14.0
+
+* Update Gitea MCP to 1.14.0.
+
+<details>
+<summary>Original upstream changelog</summary>
+
+## Features
+
+* The server runs as an extension of the [Gitea CLI](https://gitea.com/gitea/cli) and acts as the account `gt` selected. OAuth tokens are replaced through `gt auth token` shortly before they expire and when Gitea rejects them in https://gitea.com/gitea/gitea-mcp/pulls/342
+
+## Fixes
+
+* `branch_write` `delete` returns Gitea's reason, like `branch protected`, when a deletion is refused instead of answering `Branch Deleted` in https://gitea.com/gitea/gitea-mcp/pulls/333
+
+## Other
+
+* Update Go to v1.27.5 for security fixes in https://gitea.com/gitea/gitea-mcp/pulls/332 and https://gitea.com/gitea/gitea-mcp/pulls/345
+* Update the MCP Go SDK to v1.9.1 in https://gitea.com/gitea/gitea-mcp/pulls/340 and https://gitea.com/gitea/gitea-mcp/pulls/345
+
+## Contributors
+
+* @bircni
+* @renovate-bot
+* @silverwind
+* @techknowlogick
+
+**Full Changelog**: https://gitea.com/gitea/gitea-mcp/compare/v1.13.0...v1.14.0
+
+Source: [upstream release](https://gitea.com/gitea/gitea-mcp/releases/tag/v1.14.0)
+</details>
+
 ## 1.13.0
 
 * Use the Gitea MCP version as the Home Assistant app version.

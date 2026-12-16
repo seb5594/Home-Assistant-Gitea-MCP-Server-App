@@ -3,7 +3,7 @@ ARG BUILD_FROM=ghcr.io/seb5594/home-assistant-base:3.25
 # The official image is distroless: it holds nothing but the static Go binary. That binary is
 # copied into the Home Assistant base image, which brings bashio and s6-overlay.
 # The upstream workflow keeps this pin, BUILD_VERSION and config.yaml in sync.
-ARG GITEA_MCP_VERSION=1.13.0
+ARG GITEA_MCP_VERSION=1.14.0
 FROM docker.io/gitea/gitea-mcp-server:${GITEA_MCP_VERSION} AS gitea-mcp
 
 FROM ${BUILD_FROM}
@@ -29,7 +29,7 @@ RUN chmod a+x /usr/lib/gitea-mcp/*.sh /usr/share/gitea-mcp/web/cgi-bin/* \
     && mkdir -p /run/gitea-mcp \
     && ln -s /run/gitea-mcp/status.json /usr/share/gitea-mcp/web/status.json
 
-ARG BUILD_VERSION=1.13.0
+ARG BUILD_VERSION=1.14.0
 RUN echo "${BUILD_VERSION}" >/etc/gitea-mcp/version
 LABEL io.hass.version="${BUILD_VERSION}" \
     io.hass.type="addon" \
