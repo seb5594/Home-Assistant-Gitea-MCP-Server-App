@@ -1,5 +1,56 @@
 # Changelog
 
+## 1.15.0
+
+* Update Gitea MCP to 1.15.0.
+
+<details>
+<summary>Original upstream changelog</summary>
+
+## Features
+
+* Search everything at once with `search` and open results with `fetch` in https://gitea.com/gitea/gitea-mcp/pulls/358
+* Manage teams and list organization members in https://gitea.com/gitea/gitea-mcp/pulls/360
+* Use merge queues, edit submitted reviews and choose the latest release (Gitea 29) in https://gitea.com/gitea/gitea-mcp/pulls/357
+* Search code (Gitea 29), read the logs of a whole Actions run and create repositories from templates in https://gitea.com/gitea/gitea-mcp/pulls/352
+* Find issues and pull requests assigned to you, created by you or awaiting your review in https://gitea.com/gitea/gitea-mcp/pulls/330
+* Read collaborators, issue templates and issue timelines in https://gitea.com/gitea/gitea-mcp/pulls/350
+* Upload attachments from a local file in https://gitea.com/gitea/gitea-mcp/pulls/355
+* Inspect an instance as site admin with the opt-in `admin` scope in https://gitea.com/gitea/gitea-mcp/pulls/343
+
+## Changes
+
+* Command-line flags now override environment variables, not the other way around in https://gitea.com/gitea/gitea-mcp/pulls/352
+* Organization tools moved to the new `organization` scope, add it if you use `--scope` in https://gitea.com/gitea/gitea-mcp/pulls/360
+* Merges follow the repository's default merge style and branch deletion setting in https://gitea.com/gitea/gitea-mcp/pulls/351
+* `Authorization: Bearer` is forwarded to Gitea unchanged in https://gitea.com/gitea/gitea-mcp/pulls/336
+
+## Fixes
+
+* Editing, closing or reopening issues and pull requests no longer clears their deadline in https://gitea.com/gitea/gitea-mcp/pulls/352
+* Editing milestones no longer clears their due date or fails in https://gitea.com/gitea/gitea-mcp/pulls/351
+* Editing wiki pages no longer renames them, and pages with special characters can be opened in https://gitea.com/gitea/gitea-mcp/pulls/351
+
+## Contributors
+
+* @Artem3213212
+* @chadschmelter
+* @Masterwow3
+* @silverwind
+* @tobiasbp
+
+## New Contributors
+
+* @Artem3213212 made their first contribution in https://gitea.com/gitea/gitea-mcp/pulls/355
+* @chadschmelter made their first contribution in https://gitea.com/gitea/gitea-mcp/pulls/330
+* @Masterwow3 made their first contribution in https://gitea.com/gitea/gitea-mcp/pulls/336
+* @tobiasbp made their first contribution in https://gitea.com/gitea/gitea-mcp/pulls/343
+
+**Full Changelog**: https://gitea.com/gitea/gitea-mcp/compare/v1.14.0...v1.15.0
+
+Source: [upstream release](https://gitea.com/gitea/gitea-mcp/releases/tag/v1.15.0)
+</details>
+
 ## 1.14.0
 
 * Update Gitea MCP to 1.14.0.
